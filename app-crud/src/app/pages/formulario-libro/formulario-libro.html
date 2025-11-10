@@ -1,1 +1,101 @@
-<p>formulario-libro works!</p>
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">{{ tituloPagina }}</h2>
+        </div>
+        <div class="card-body">
+            <form [formGroup]="libroForm" (ngSubmit)="onSubmit()">
+
+                <div class="mb-3">
+                    <label for="titulo" class="form-label">Título</label>
+                    <input id="titulo" type="text" formControlName="titulo" class="form-control"
+                           [class.is-invalid]="f['titulo'].invalid && f['titulo'].touched">
+                    @if (f['titulo'].invalid && f['titulo'].touched) {
+                        <div class="invalid-feedback">
+                            @if (f['titulo'].errors?.['required']) {
+                                <span>El título es obligatorio.</span>
+                            }
+                            @if (f['titulo'].errors?.['minlength']) {
+                                <span>El título debe tener al menos 3 caracteres.</span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="autor" class="form-label">Autor</label>
+                    <input id="autor" type="text" formControlName="autor" class="form-control"
+                           [class.is-invalid]="f['autor'].invalid && f['autor'].touched">
+                    @if (f['autor'].invalid && f['autor'].touched) {
+                        <div class="invalid-feedback">
+                            <span>El autor es obligatorio.</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="genero" class="form-label">Género</label>
+                    <input id="genero" type="text" formControlName="genero" class="form-control"
+                           [class.is-invalid]="f['genero'].invalid && f['genero'].touched">
+                    @if (f['genero'].invalid && f['genero'].touched) {
+                        <div class="invalid-feedback">
+                            <span>El género es obligatorio.</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label for="publicacion" class="form-label">Año de Publicación</label>
+                    <input id="publicacion" type="number" formControlName="publicacion" class="form-control"
+                           [class.is-invalid]="f['publicacion'].invalid && f['publicacion'].touched">
+                    @if (f['publicacion'].invalid && f['publicacion'].touched) {
+                        <div class="invalid-feedback">
+                            @if (f['publicacion'].errors?.['required']) {
+                                <span>El año de publicación es obligatorio.</span>
+                            }
+                            @if (f['publicacion'].errors?.['min'] || f['publicacion'].errors?.['max']) {
+                                <span>Debe ser un año válido (entre 1000 y el año actual).</span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-4 form-check">
+                    <input id="disponible" type="checkbox" formControlName="disponible" class="form-check-input">
+                    <label for="disponible" class="form-check-label">Disponible</label>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a [routerLink]="['/libros']" class="btn btn-secondary me-2">
+                        <i class="fas fa-arrow-left"></i> Regresar a la Lista
+                    </a>
+                    <button type="submit" class="btn btn-success" [disabled]="libroForm.invalid">
+                        <i class="fas fa-save"></i>
+                        {{ esEdicion ? 'Actualizar Libro' : 'Crear Libro' }}
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@if (mostrarModal) {
+    <div class="modal d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Estado de la Operación</h5>
+                </div>
+                <div class="modal-body">
+                    <p>{{ mensajeEstado }}</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" (click)="cerrarModal()">
+                      Aceptar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

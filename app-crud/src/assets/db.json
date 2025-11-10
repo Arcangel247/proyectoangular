@@ -1,7 +1,7 @@
 {
   "libros": [
     {
-      "id": 1,
+      "id": "1",
       "titulo": "Cien años de soledad",
       "autor": "Gabriel García Márquez",
       "genero": "Realismo Mágico",
@@ -9,12 +9,20 @@
       "disponible": true
     },
     {
-      "id": 2,
-      "titulo": "1984",
+      "id": "2",
+      "titulo": "el dia de la muerte",
       "autor": "George Orwell",
       "genero": "Distopía",
       "publicacion": 1949,
-      "disponible": false
+      "disponible": true
+    },
+    {
+      "id": "1919",
+      "titulo": "el fin del mundo",
+      "autor": "roberto carlos",
+      "genero": "drama",
+      "publicacion": 2018,
+      "disponible": true
     }
   ]
 }
