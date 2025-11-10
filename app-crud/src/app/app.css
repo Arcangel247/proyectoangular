@@ -1,0 +1,26 @@
+/* src/app/app.component.css */
+
+/* Estilo para que el enlace activo se resalte claramente en el menú claro */
+.nav-link.active {
+    /* Fondo muy claro o simplemente texto azul */
+    color: var(--bs-primary) !important; /* Usamos el color primario (azul) de Bootstrap */
+    border-bottom: 3px solid var(--bs-primary); /* Línea inferior azul para resaltar */
+    font-weight: bold;
+}
+
+/* El texto de los enlaces inactivos debe ser oscuro (ya lo maneja Bootstrap con navbar-light) */
+.nav-link {
+    padding-bottom: 12px;
+}
+
+/* Espaciado general del contenido principal */
+main {
+    padding-top: 20px;
+}
+
+/* Asegura que el contenedor principal del contenido tenga un ancho fijo y centrado */
+.container {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
