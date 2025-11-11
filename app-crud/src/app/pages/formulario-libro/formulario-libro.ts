@@ -1,11 +1,9 @@
-// En src/app/pages/formulario-libro/formulario-libro.ts
-
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { LibroService } from '../../services/libro.service';
 import { Libro } from '../../interfaces/libro.model';
-import { HttpClientModule } from '@angular/common/http'; // Asegura la disponibilidad del cliente HTTP
+import { HttpClientModule } from '@angular/common/http';
 
 @Component({
   selector: 'app-formulario-libro',
@@ -14,7 +12,7 @@ import { HttpClientModule } from '@angular/common/http'; // Asegura la disponibi
   templateUrl: './formulario-libro.html',
   styleUrls: ['./formulario-libro.css']
 })
-// 🛑 CORRECCIÓN 1: Nombre de clase consistente
+
 export class FormularioLibroComponent implements OnInit {
 
   libroForm!: FormGroup;
@@ -22,7 +20,7 @@ export class FormularioLibroComponent implements OnInit {
   libroId: number | null = null;
   tituloPagina: string = 'Crear Nuevo Libro';
 
-  // 🛑 CORRECCIÓN 3: Variables para gestionar el modal de mensajes
+
   mensajeEstado: string | null = null;
   mostrarModal: boolean = false;
 
@@ -48,7 +46,6 @@ export class FormularioLibroComponent implements OnInit {
     });
 
     this.route.params.subscribe(params => {
-      // 🛑 CORRECCIÓN 2: Convertir string de la URL a number
       const idParam = params['id'];
       if (idParam) {
         this.libroId = +idParam;
@@ -72,7 +69,7 @@ export class FormularioLibroComponent implements OnInit {
     });
   }
 
-  // Método que se llama al enviar el formulario
+
   onSubmit(): void {
     if (this.libroForm.invalid) {
       this.libroForm.markAllAsTouched();
@@ -82,13 +79,13 @@ export class FormularioLibroComponent implements OnInit {
 
     const libroData: Libro = this.libroForm.value;
 
-    // Si estamos creando, eliminamos el id para que el json-server lo asigne
+
     if (!this.esEdicion) {
         delete libroData.id;
     }
 
     if (this.esEdicion && this.libroId) {
-      // Caso de Edición (U: Update)
+
       this.libroService.actualizarLibro(this.libroId, libroData).subscribe({
         next: () => {
           this.mostrarMensaje('Libro actualizado correctamente.');
@@ -100,7 +97,7 @@ export class FormularioLibroComponent implements OnInit {
         }
       });
     } else {
-      // Caso de Creación (C: Create)
+
       this.libroService.crearLibro(libroData).subscribe({
         next: () => {
           this.mostrarMensaje('Libro creado correctamente.');
@@ -114,7 +111,7 @@ export class FormularioLibroComponent implements OnInit {
     }
   }
 
-  // 🛑 Nuevas funciones para manejar el modal (reemplazo de alert)
+
   mostrarMensaje(mensaje: string): void {
     this.mensajeEstado = mensaje;
     this.mostrarModal = true;
@@ -126,7 +123,7 @@ export class FormularioLibroComponent implements OnInit {
   }
 
   get f() {
-    // Aseguramos que libroForm exista antes de acceder a controls
+
     return this.libroForm.controls;
   }
 }

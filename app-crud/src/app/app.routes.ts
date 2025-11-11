@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { ListaLibrosComponent } from './pages/lista-libros/lista-libros';
 import { FormularioLibroComponent } from './pages/formulario-libro/formulario-libro';
 
-// Define tus rutas CRUD aquí
+
 export const routes: Routes = [
   // Ruta principal: muestra la lista de libros
   { path: 'libros', component: ListaLibrosComponent },

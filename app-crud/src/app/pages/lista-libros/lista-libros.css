@@ -1,29 +1,27 @@
-/* src/app/pages/lista-libros/lista-libros.css */
 
-/* Resaltado al pasar el ratón (hover) sobre las filas de la tabla */
 .table tbody tr:hover {
-    background-color: #e2f0ff; /* Fondo azul claro al pasar el ratón */
+    background-color: #e2f0ff;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
-/* Estilo para las celdas de acción (botones) */
+
 .table td:last-child {
-    width: 150px; /* Ancho fijo para las acciones */
+    width: 150px;
 }
 
-/* Asegurar que los íconos de los botones se vean bien */
+
 .btn i {
     margin-right: 5px;
 }
 
-/* Estilo específico para el texto "No disponible" */
+
 .text-danger {
     font-weight: bold;
     color: #dc3545 !important;
 }
 
-/* Estilo específico para el texto "Disponible" */
+
 .text-success {
     font-weight: bold;
     color: #28a745 !important;

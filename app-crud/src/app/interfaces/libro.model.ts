@@ -1,5 +1,5 @@
 export interface Libro {
-  id?: number; // Ya no es opcional, siempre debe ser un número
+  id?: number;
   titulo: string;
   autor: string;
   genero: string;

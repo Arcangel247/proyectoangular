@@ -1,17 +1,16 @@
-// En src/app/pages/lista-libros/lista-libros.ts
+
 
 import { Component, OnInit } from '@angular/core';
 import { Libro } from '../../interfaces/libro.model';
 import { LibroService } from '../../services/libro.service';
 import { Router, RouterLink } from '@angular/router';
 
-// 🛑 CORRECCIÓN CLAVE: Usar CommonModule, que incluye NgIf, NgFor, NgClass, etc.
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-lista-libros',
   standalone: true,
-  // 🛑 CORRECCIÓN: Usamos CommonModule para todas las directivas comunes.
+
   imports: [CommonModule, RouterLink],
   templateUrl: './lista-libros.html',
   styleUrls: ['./lista-libros.css']
@@ -39,7 +38,6 @@ export class ListaLibrosComponent implements OnInit {
     });
   }
 
-  // Las funciones esperan un 'number'
   editarLibro(id: number): void {
     this.router.navigate(['/libros/editar', id]);
   }

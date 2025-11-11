@@ -1,7 +1,7 @@
-<!-- 🛑 Menú de navegación con fondo blanco y estilo claro -->
+
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm border-bottom">
     <div class="container-fluid container">
-        <!-- Título/Marca con color azul de Bootstrap (text-primary) -->
+
         <a class="navbar-brand text-primary fw-bold" [routerLink]="['/libros']">
             <i class="fas fa-book-reader me-2"></i> Mi Librería CRUD
         </a>
@@ -11,13 +11,13 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <!-- Enlace de la lista -->
+
                     <a class="nav-link text-dark" [routerLink]="['/libros']" routerLinkActive="active" ariaCurrentWhenActive="page">
                         <i class="fas fa-list-ul me-1"></i> Lista de Libros
                     </a>
                 </li>
                 <li class="nav-item">
-                    <!-- Enlace de Agregar Nuevo -->
+
                     <a class="nav-link text-dark" [routerLink]="['/libros/nuevo']" routerLinkActive="active" ariaCurrentWhenActive="page">
                         <i class="fas fa-plus me-1"></i> Agregar Nuevo
                     </a>
@@ -27,7 +27,7 @@
     </div>
 </nav>
 
-<!-- El router-outlet es donde se cargan los componentes de la lista y el formulario -->
+
 <main class="py-4">
     <router-outlet></router-outlet>
 </main>
